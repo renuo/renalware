@@ -11,11 +11,11 @@ Rails.application.configure do
   config.active_storage.service = ENV.fetch("ACTIVE_STORAGE_SERVICE", "azure").to_sym
 
   config.action_mailer.smtp_settings = {
-    port: ENV["SMTP_PORT"] || ENV.fetch("MAILGUN_SMTP_PORT", nil),
-    address: ENV["SMTP_ADDRESS"] || ENV.fetch("MAILGUN_SMTP_SERVER", nil),
-    user_name: ENV["SMTP_USERNAME"] || ENV.fetch("MAILGUN_SMTP_LOGIN", nil),
-    password: ENV["SMTP_PASSWORD"] || ENV.fetch("MAILGUN_SMTP_PASSWORD", nil),
-    domain: ENV["SMTP_DOMAIN"] || ENV.fetch("HEROKU_CUSTOM_DOMAIN", nil),
+    port: ENV["MAIL_HOST"] ? 587 : ENV.fetch("MAILGUN_SMTP_PORT", nil),
+    address: ENV["MAIL_HOST"] || ENV.fetch("MAILGUN_SMTP_SERVER", nil),
+    user_name: ENV["MAIL_USERNAME"] || ENV.fetch("MAILGUN_SMTP_LOGIN", nil),
+    password: ENV["MAIL_PASSWORD"] || ENV.fetch("MAILGUN_SMTP_PASSWORD", nil),
+    domain: ENV["APP_HOST"] || ENV.fetch("HEROKU_CUSTOM_DOMAIN", nil),
     authentication: :plain
   }
   config.action_mailer.delivery_method = ENV.fetch("MAIL_DELIVERY_METHOD", :smtp).to_sym
