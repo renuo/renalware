@@ -2,6 +2,8 @@ require "pdf/reader"
 
 module Renalware::Events
   describe EventPdf do
+    include PrawnHelpers
+
     describe "#render" do
       let(:symbols) { "≥ ≤ → ↑ µ" }
       let(:event) { EventPdfPresenter.new(create(:simple_event)) }
@@ -9,6 +11,12 @@ module Renalware::Events
 
       def rendered_text
         PDF::Reader.new(StringIO.new(described_class.call(event))).pages.map(&:text).join("\n")
+      end
+
+      it "shows the Sils Dialysis logo" do
+        reader = PDF::Reader.new(StringIO.new(described_class.call(event)))
+
+        expect(embedded_image_sizes(reader)).to eq([sils_logo_size])
       end
 
       it "generates a PDF" do

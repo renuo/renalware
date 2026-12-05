@@ -1,7 +1,7 @@
 require_relative "../../seeds_helper"
 
 module Renalware
-  include SeedsHelper
+  extend SeedsHelper
 
   Rails.benchmark "Adding System User" do
     create_seed_user(
@@ -9,7 +9,7 @@ module Renalware
       family_name: "User",
       username: Renalware::SystemUser.username,
       password: "P!#{SecureRandom.hex(20)}",
-      email: "systemuser@renalware.net",
+      email: "systemuser@example.invalid",
       approved: true,
       signature: "System User",
       role: :super_admin
