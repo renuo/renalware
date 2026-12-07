@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 module PrawnHelpers
+  def sils_logo_size = [1920, 1097]
+
   require "tempfile"
   require "pdf-reader"
 
@@ -68,6 +70,12 @@ module PrawnHelpers
       born_on: "2019-01-01",
       prescription_date: "2019-01-01"
     }.dup
+  end
+
+  def embedded_image_sizes(reader)
+    reader.pages.flat_map { |page| page.xobjects.values }
+      .select { |image| image.hash[:Subtype] == :Image }
+      .map { |image| [image.hash[:Width], image.hash[:Height]] }
   end
 
   def extract_text_from_prawn_doc(doc)

@@ -19,4 +19,11 @@ RSpec.describe Forms::Generic::Homecare::Heading do
     expect(text).to include(args.drug_type)
     expect(text).to include("Home Delivery Medication List")
   end
+
+  it "shows the Sils Dialysis logo" do
+    doc = test_prawn_doc
+    described_class.new(doc, Forms::Homecare::Args.new(default_test_arg_values)).build
+
+    expect(embedded_image_sizes(pdf_reader_from(doc))).to eq([sils_logo_size])
+  end
 end
